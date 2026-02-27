@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Entrepreneurship Challenge</title>
+    <style>
+        :root {
+            /* Pink, White, Lavender Theme (Kept as requested) */
+            --primary-pink: #ff85a2;
+            --deep-pink: #d65d7a;
+            --soft-pink: #fff0f5;
+            --lavender: #e6e6fa;
+            --deep-lavender: #9d8eb5;
+            --white: #ffffff;
+            --success-green: #4CAF50;
+            --error-red: #FF5252;
+            --text-dark: #333333;
+            --shadow-card: 0 15px 35px rgba(157, 142, 181, 0.25);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--lavender) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Header & Progress --- */
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        h1 {
+            color: var(--deep-pink);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--deep-lavender);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            max-width: 600px;
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-pink);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* --- Game Layout --- */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            width: 100%;
+        }
+
+        .game-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 950px;
+            border-radius: 25px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            overflow: hidden;
+            border: 4px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .game-card { flex-direction: column; }
+        }
+
+        /* Left Side: Profile */
+        .profile-section {
+            width: 40%;
+            background-color: var(--soft-pink);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-right: 2px dashed var(--lavender);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .profile-section { width: 100%; border-right: none; border-bottom: 2px dashed var(--lavender); }
+        }
+
+        .image-wrapper {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid var(--white);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            margin-bottom: 0;
+            background: #eee;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .image-wrapper:hover img { transform: scale(1.05); }
+
+        /* The Reveal Section: Company Name ALONE below image */
+        .company-reveal {
+            margin-top: 15px;
+            margin-bottom: 10px;
+            padding: 8px 20px;
+            background: var(--success-green);
+            color: white;
+            border-radius: 20px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.5s ease;
+            display: none;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .company-reveal.show {
+            display: inline-block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-company-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .woman-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--deep-pink);
+            margin-top: 0.5rem;
+            line-height: 1.2;
+        }
+
+        /* Right Side: The Game */
+        .game-section {
+            width: 60%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .game-section { width: 100%; padding: 2rem; }
+        }
+
+        .question-box {
+            margin-bottom: 2rem;
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .question-sub {
+            color: var(--deep-lavender);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .options-container { grid-template-columns: 1fr; }
+        }
+
+        .option-btn {
+            background: var(--white);
+            border: 2px solid var(--lavender);
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            position: relative;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--lavender);
+            color: var(--white);
+            border-color: var(--deep-lavender);
+            transform: translateX(5px);
+        }
+
+        .option-btn:disabled { cursor: default; opacity: 0.8; }
+
+        /* Feedback Styles */
+        .game-card.correct { border-color: var(--success-green); box-shadow: 0 0 30px rgba(76, 175, 80, 0.3); }
+        .game-card.wrong { border-color: var(--error-red); animation: shake 0.5s; }
+
+        .option-btn.correct-choice {
+            background-color: var(--success-green) !important;
+            color: white !important;
+            border-color: var(--success-green) !important;
+        }
+
+        .option-btn.wrong-choice {
+            background-color: var(--error-red) !important;
+            color: white !important;
+            border-color: var(--error-red) !important;
+        }
+
+        /* Audio/Speech Section */
+        .motivation-area {
+            margin-top: 2rem;
+            background: #fff;
+            border-left: 5px solid var(--deep-pink);
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .motivation-area.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: #444;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .quote-author {
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--deep-pink);
+            text-align: right;
+        }
+
+        /* Controls */
+        .next-btn {
+            margin-top: 2rem;
+            align-self: flex-start;
+            padding: 12px 35px;
+            background-color: var(--deep-pink);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 5px 15px rgba(214, 93, 122, 0.4);
+        }
+
+        .next-btn:hover { background-color: var(--primary-pink); }
+
+        /* Overlays */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .big-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.5);
+        }
+
+        .big-btn:hover { transform: scale(1.05); background-color: var(--deep-pink); }
+
+        .hidden { display: none !important; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="overlay">
+        <h1 style="color: var(--deep-pink);">Women in Business</h1>
+        <p style="max-width: 600px; margin: 20px 0; font-size: 1.1rem; color: #555;">
+            Identify the <strong>Type of Business</strong> these women run.<br>
+            Get it right to reveal their <strong>Brand Name</strong> below their image!<br><br>
+            <em>(Make sure your volume is on for motivational speeches)</em>
+        </p>
+        <button class="big-btn" onclick="startGame()">Start Game</button>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="overlay hidden">
+        <h1 style="color: var(--deep-pink);">Great Job!</h1>
+        <p id="final-score" style="font-size: 1.5rem; margin-bottom: 20px;">Score: 0/14</p>
+        <button class="big-btn" onclick="startGame()">Play Again</button>
+    </div>
+
+    <header>
+        <h1>Entrepreneur Match</h1>
+        <div class="subtitle">Match the woman to her business type</div>
+        <div class="progress-bar-bg">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-card" id="game-card">
+            
+            <!-- LEFT: Profile Image, Company Name (Reveal), Name -->
+            <div class="profile-section">
+                <div class="image-wrapper">
+                    <!-- Image Source Changed to Theme-Matched Placeholder -->
+                    <img id="w-image" src="" alt="Entrepreneur">
+                </div>
+                
+                <!-- REVEAL SECTION: Company Name ALONE below image -->
+                <div class="company-reveal" id="company-reveal">
+                    <div class="reveal-company-name" id="reveal-company-text">Company Name</div>
+                </div>
+
+                <div class="woman-name" id="w-name">Name</div>
+            </div>
+
+            <!-- RIGHT: Gameplay -->
+            <div class="game-section">
+                <div class="question-box">
+                    <div class="question-title">What type of business does she run?</div>
+                    <div class="question-sub">Select the correct industry.</div>
+                </div>
+
+                <div class="options-container" id="options-container">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Speech Section (Shows on wrong answer) -->
+                <div class="motivation-area" id="motivation-area">
+                    <div class="quote-text" id="quote-text"></div>
+                    <div class="quote-author" id="quote-author"></div>
+                </div>
+
+                <button class="next-btn" id="next-btn" onclick="nextLevel()">Next Woman &rarr;</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- DATA: 14 Real Women Entrepreneurs ---
+        // Image URLs: Theme-Matched Placeholders
+        
+        const women = [
+            {
+                name: "Ghazal Alagh",
+                type: "Personal Care & Baby Products",
+                company: "Mamaearth",
+                image: "Ghazal Alagh.webp",
+                quote: "Don't be afraid to start small.\nEvery big brand started with a simple idea.\nConsistency and quality are key.\nBelieve in your vision.",
+                audioUrl: "" 
+            },
+            {
+                name: "Upasana Taku",
+                type: "Fintech & Digital Wallet",
+                company: "MobiKwik",
+                image: "Upasana Taku.jpeg",
+                quote: "Financial inclusion is the future.\nWe are building for Bharat.\nTrust is the currency of fintech.\nKeep pushing the boundaries.",
+                audioUrl: ""
+            },
+            {
+                name: "Roshni Nadar Malhotra",
+                type: "IT Services & Technology",
+                company: "HCL Technologies",
+                image: "Roshni Nadar Malhotra.jpg",
+                quote: "Philanthropy and business go hand in hand.\nTechnology must serve humanity.\nEmpowerment starts from within.\nLead with empathy.",
+                audioUrl: ""
+            },
+            {
+                name: "Vandana Luthra",
+                type: "Wellness & Beauty",
+                company: "VLCC",
+                image: "Vandana Luthra.webp",
+                quote: "Wellness is a state of complete harmony.\nBeauty comes from being healthy.\nNever give up on your dreams.\nStay focused and fit.",
+                audioUrl: ""
+            },
+            {
+                name: "Vineeta Singh",
+                type: "Cosmetics & Beauty",
+                company: "Sugar Cosmetics",
+                image: "Vineeta Singh.jpg",
+                quote: "Don't let anyone define your limits.\nBeauty is about confidence.\nTake risks early in your career.\nBuild something that matters.",
+                audioUrl: ""
+            },
+            {
+                name: "Radha Vembu",
+                type: "SaaS & Software",
+                company: "Zoho",
+                image: "Radha Vembu.webp",
+                quote: "Sustainable growth is better than fast growth.\nEmployee well-being is our priority.\nInnovation never stops.\nStay true to your roots.",
+                audioUrl: ""
+            },
+            {
+                name: "Shradha Sharma",
+                type: "Media & Tech Journalism",
+                company: "YourStory",
+                image: "Shradha Sharma.jpg",
+                quote: "Every story deserves to be told.\nEntrepreneurship is a journey of grit.\nCelebrate the failures as much as success.\nKeep the narrative positive.",
+                audioUrl: ""
+            },
+            {
+                name: "Kanika Tekriwal",
+                type: "Aviation & Charter Services",
+                company: "JetSetGo",
+                image: "kanika tekriwal.webp",
+                quote: "Indian skies need a revolution.\nFollow your passion, no matter how crazy.\nChallenges make you stronger.\nFly high.",
+                audioUrl: ""
+            },
+            {
+                name: "Kruthika Kumaran",
+                type: "Skincare & Natural Products",
+                company: "Vilvah",
+                image: "Kruthika Kumaran.jpg",
+                quote: "Nature provides the best ingredients.\nSimplicity is the ultimate sophistication.\nTrust your product.\nSkin care is self care.",
+                audioUrl: ""
+            },
+            {
+                name: "Namrata Soni",
+                type: "Makeup Artistry",
+                company: "Simply Nam",
+                image: "Namrata Soni.avif",
+                quote: "Makeup is an art of expression.\nEnhance your natural beauty.\nBe your own kind of beautiful.\nCreativity has no limits.",
+                audioUrl: ""
+            },
+            {
+                name: "Emily Weiss",
+                type: "Beauty & Direct-to-Consumer",
+                company: "Glossier",
+                image: "Emily Weiss.jpg",
+                quote: "Beauty is about being comfortable in your own skin.\nListen to your customers.\nBuild a community, not just a brand.\nDisrupt the industry.",
+                audioUrl: ""
+            },
+            {
+                name: "Elizabeth Arden",
+                type: "Cosmetics & Skincare",
+                company: "Elizabeth Arden",
+                image: "Elizabeth Arden.jpg",
+                quote: "Beauty can be smart.\nReinvention is key to success.\nTo be beautiful and natural is the ultimate goal.\nBelieve in your product.",
+                audioUrl: ""
+            },
+            {
+                name: "Falguni Nayar",
+                type: "E-commerce & Beauty Retail",
+                company: "Nykaa",
+                image: "Falguni Nayar.webp",
+                quote: "It's never too late to start.\nAge is just a number.\nDream big and work hard.\nEmpowerment is everything.",
+                audioUrl: ""
+            },
+            {
+                name: "Estee Lauder",
+                type: "Cosmetics & Fragrance",
+                company: "Estee Lauder",
+                image: "estee lauder.jpg",
+                quote: "I never dreamed about success.\nI worked for it.\nConfidence is the best beauty secret.\nTouch every woman you can.",
+                audioUrl: ""
+            }
+        ];
+
+        let currentLevel = 0;
+        let score = 0;
+        let canClick = true;
+
+        // Audio Context
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const synth = window.speechSynthesis;
+
+        // --- Sound Functions ---
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'tick') {
+                // CHANGE: Heavier "Bubble/Chime" sound
+                osc.type = 'triangle'; // Triangle wave sounds more bubbly/retro-game
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1500, audioCtx.currentTime + 0.15); // Higher pitch jump
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime); // Slightly louder
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3); // Longer tail
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'beep') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.4);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        function playSpeech(woman) {
+            // 1. Check for Real Audio URL
+            if (woman.audioUrl && woman.audioUrl.length > 0) {
+                const audio = new Audio(woman.audioUrl);
+                audio.play();
+                return;
+            }
+
+            // 2. Fallback: Text-to-Speech
+            synth.cancel();
+            const utterance = new SpeechSynthesisUtterance(woman.quote);
+            utterance.rate = 0.85;
+            utterance.pitch = 1.1;
+
+            const voices = synth.getVoices();
+            const femaleVoice = voices.find(v => v.name.includes('Female') || v.name.includes('Samantha'));
+            if (femaleVoice) utterance.voice = femaleVoice;
+
+            synth.speak(utterance);
+        }
+
+        // --- Game Logic ---
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startGame() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            shuffle(women);
+            currentLevel = 0;
+            score = 0;
+            loadLevel();
+        }
+
+        function loadLevel() {
+            canClick = true;
+            const data = women[currentLevel];
+            const card = document.getElementById('game-card');
+
+            // Reset UI
+            card.className = 'game-card';
+            document.getElementById('motivation-area').classList.remove('visible');
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('company-reveal').classList.remove('show');
+            
+            // Set Profile
+            document.getElementById('w-name').textContent = data.name;
+            document.getElementById('w-image').src = data.image;
+
+            // Update Progress
+            const pct = (currentLevel / women.length) * 100;
+            document.getElementById('progress-fill').style.width = pct + '%';
+
+            // Generate Options (Business Types)
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            let options = [data];
+            let distractors = women.filter(w => w.name !== data.name);
+            shuffle(distractors);
+            options.push(...distractors.slice(0, 3));
+            shuffle(options);
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt.type; // Option is the Type of Business
+                btn.onclick = () => checkAnswer(opt, btn, data);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, btn, currentWoman) {
+            if (!canClick) return;
+            canClick = false;
+
+            const card = document.getElementById('game-card');
+            const allBtns = document.querySelectorAll('.option-btn');
+            const revealBox = document.getElementById('company-reveal');
+
+            if (selected.name === currentWoman.name) {
+                // --- CORRECT ANSWER ---
+                score++;
+                card.classList.add('correct');
+                btn.classList.add('correct-choice');
+                playSound('tick');
+
+                // REVEAL COMPANY NAME
+                document.getElementById('reveal-company-text').textContent = currentWoman.company;
+                revealBox.classList.add('show');
+
+            } else {
+                // --- WRONG ANSWER ---
+                card.classList.add('wrong');
+                btn.classList.add('wrong-choice');
+                playSound('beep');
+
+                // Show Correct Answer
+                allBtns.forEach(b => {
+                    b.disabled = true;
+                    if (b.textContent === currentWoman.type) {
+                        b.classList.add('correct-choice');
+                    }
+                });
+
+                // PLAY SPEECH & SHOW QUOTE
+                document.getElementById('quote-text').textContent = `"${currentWoman.quote}"`;
+                document.getElementById('quote-author').textContent = `- ${currentWoman.name}`;
+                document.getElementById('motivation-area').classList.add('visible');
+                playSpeech(currentWoman);
+
+                // CHANGE: REVEAL COMPANY NAME EVEN IF WRONG
+                document.getElementById('reveal-company-text').textContent = currentWoman.company;
+                revealBox.classList.add('show');
+            }
+
+            allBtns.forEach(b => b.disabled = true);
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+
+        function nextLevel() {
+            synth.cancel();
+            currentLevel++;
+            if (currentLevel < women.length) {
+                loadLevel();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            document.getElementById('end-screen').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `You matched ${score} out of ${women.length} correctly!`;
+            document.getElementById('progress-fill').style.width = '100%';
+        }
+
+        window.speechSynthesis.onvoiceschanged = () => {};
+
+    </script>
+</body>
+</html>
